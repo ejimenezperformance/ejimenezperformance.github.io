@@ -10,6 +10,12 @@
 <meta property="og:title" content="Emerson Jimenez — Player Development & Baseball Analytics Portfolio">
 <meta property="og:description" content="I turn Statcast and biomechanics data into player development decisions. 4 projects, each with a decision question, a tested result and a recommendation.">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ejimenezperformance.github.io/assets/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ejimenezperformance.github.io/assets/og-portfolio.png">
+<link rel="icon" href="/assets/ep-logo.png">
 <link rel="canonical" href="https://ejimenezperformance.github.io/portfolio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +48,11 @@
   .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
   .brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; }
   .brand span { color: var(--gold); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { height: 32px; width: auto; }
+  .hero-grid { display: flex; align-items: center; gap: 48px; }
+  .hero-grid > div:first-child { flex: 1; }
+  .photo { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; border: 5px solid var(--gold); flex-shrink: 0; }
   .top nav a { text-decoration: none; font-size: 14px; margin-left: 20px; opacity: .85; }
   .top nav a:hover { opacity: 1; color: var(--gold); }
 
@@ -122,15 +133,19 @@
     .qa dt { padding-top: 8px; }
     .bar-row { grid-template-columns: 112px 1fr 46px; font-size: 12px; }
     .project { padding: 22px; }
+    .hero-grid { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+    .photo { width: 120px; height: 120px; border-width: 3px; }
     .top nav a:not(:last-child) { display: none; }
   }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-46WFJH1WTK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-46WFJH1WTK');</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="https://ejimenezperformance.github.io/">EMERSON <span>PERFORMANCE</span></a>
+    <a class="brand" href="https://ejimenezperformance.github.io/"><img src="/assets/ep-logo.png" alt="EP logo">EMERSON <span>PERFORMANCE</span></a>
     <nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -140,7 +155,8 @@
 </header>
 
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+  <div>
     <div class="eyebrow">Player Development · Baseball Analytics</div>
     <h1>Emerson Jimenez</h1>
     <p class="lede">I turn Statcast and biomechanics data into player development decisions, and I show when the data says the weight room is not the answer.</p>
@@ -148,8 +164,11 @@
     <div class="cta">
       <a class="btn btn-gold" href="#projects">See the projects</a>
       <a class="btn btn-line" href="https://ep-player-development.streamlit.app" target="_blank" rel="noopener">Open the live app</a>
+      <a class="btn btn-line" href="/assets/Emerson_Jimenez_CV_EN.pdf" target="_blank" rel="noopener">Download CV</a>
       <a class="btn btn-line" href="https://github.com/ejimenezperformance" target="_blank" rel="noopener">GitHub</a>
     </div>
+  </div>
+  <img class="photo" src="/assets/emerson-jimenez.jpg" alt="Emerson Jimenez">
   </div>
 </div>
 
@@ -320,7 +339,8 @@
     <div class="row">
       <a href="https://linkedin.com/in/emerson-jiménez-94637392" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/ejimenezperformance" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:emersonjp2412@gmail.com">emersonjp2412@gmail.com</a>
+      <a href="mailto:emersonjp1975@hotmail.com">emersonjp1975@hotmail.com</a>
+      <a href="/assets/Emerson_Jimenez_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       <a href="https://instagram.com/emersonperformance" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p class="fine">Emerson Jimenez · Emerson Performance · Data: Baseball Savant (MLB Advanced Media). Not affiliated with MLB or any club.</p>
