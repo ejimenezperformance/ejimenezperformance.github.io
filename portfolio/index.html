@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerson Jimenez — Portfolio | Player Development & Baseball Analytics</title>
+<meta name="description" content="Four projects that turn Statcast and biomechanics data into player development decisions. Emerson Jimenez, Emerson Performance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ejimenezperformance.github.io/portfolio/">
+<meta property="og:title" content="Emerson Jimenez — Player Development & Baseball Analytics Portfolio">
+<meta property="og:description" content="I turn Statcast and biomechanics data into player development decisions. 4 projects, each with a decision question, a tested result and a recommendation.">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://ejimenezperformance.github.io/portfolio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1B33;
+    --navy-2: #16294A;
+    --gold: #D4A53A;
+    --off-white: #F5F3EC;
+    --paper: #FFFFFF;
+    --slate: #4A5568;
+    --muted: #8A93A3;
+    --rule: #D8D3C4;
+    --red: #B0453D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .top { background: var(--navy); color: var(--off-white); }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  .brand { font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+  .brand span { color: var(--gold); }
+  .top nav a { text-decoration: none; font-size: 14px; margin-left: 20px; opacity: .85; }
+  .top nav a:hover { opacity: 1; color: var(--gold); }
+
+  /* Hero */
+  .hero { background: var(--navy); color: var(--off-white); padding: 64px 0 72px; }
+  .eyebrow { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin: 14px 0 18px; font-weight: 700; }
+  .hero .lede { font-family: 'Lora', serif; font-size: 20px; max-width: 640px; color: #D9DEE7; }
+  .hero .stack { margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .hero .stack b { color: var(--off-white); font-weight: 500; }
+  .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-line { border: 1px solid #3A4C6B; color: var(--off-white); }
+  .btn-line:hover { border-color: var(--gold); }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  h2 { font-size: 26px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  h2::before { content: ""; width: 28px; height: 3px; background: var(--gold); display: inline-block; }
+  p { margin-bottom: 14px; }
+  .serif { font-family: 'Lora', serif; font-size: 18px; }
+
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+  .facts { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; font-size: 14px; }
+  .facts dt { color: var(--slate); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-top: 12px; }
+  .facts dt:first-child { margin-top: 0; }
+  .facts dd { font-weight: 500; }
+
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tool { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; }
+  .tool b { display: block; font-size: 15px; }
+  .tool span { font-size: 13px; color: var(--slate); }
+
+  .standard { background: var(--navy); color: var(--off-white); border-radius: 10px; padding: 26px 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .standard div b { color: var(--gold); display: block; font-size: 14px; margin-bottom: 4px; }
+  .standard div { font-size: 13px; color: #C9D0DC; }
+
+  /* Project cards */
+  .project { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 32px; margin-bottom: 28px; }
+  .project .num { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .1em; }
+  .project h3 { font-size: 23px; line-height: 1.25; margin: 6px 0 10px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tags span { font-size: 12px; background: var(--off-white); border: 1px solid var(--rule); border-radius: 20px; padding: 2px 10px; color: var(--slate); }
+  .qa { display: grid; grid-template-columns: 130px 1fr; gap: 6px 18px; font-size: 15px; margin-bottom: 22px; }
+  .qa dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--slate); padding-top: 3px; }
+  .qa dd strong { background: linear-gradient(transparent 62%, rgba(212,165,58,.35) 62%); }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+  .ok { background: #E4EFE6; color: #2E6B3D; }
+  .no { background: #F3E6E4; color: var(--red); }
+
+  .chart { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .chart h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .chart .sub { font-size: 12px; color: var(--slate); margin-bottom: 14px; }
+  .bar-row { display: grid; grid-template-columns: 190px 1fr 56px; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }
+  .bar-track { background: var(--off-white); border-radius: 3px; height: 18px; position: relative; }
+  .bar { height: 100%; border-radius: 3px; background: #B8C1D1; }
+  .bar.hi { background: var(--gold); }
+  .bar.navy { background: var(--navy); }
+  .bar-val { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .note { font-size: 12px; color: var(--slate); margin-top: 10px; }
+
+  .links { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--navy); padding: 8px 14px; border-radius: 6px; }
+  .links a.primary { background: var(--navy); color: var(--off-white); }
+  .links a:hover { border-color: var(--gold); }
+
+  footer { background: var(--navy); color: #C9D0DC; padding: 44px 0; font-size: 14px; }
+  footer h2 { color: var(--off-white); }
+  footer .row { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 8px; }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer .fine { margin-top: 28px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .about-grid, .standard { grid-template-columns: 1fr; }
+    .tools { grid-template-columns: repeat(2, 1fr); }
+    .qa { grid-template-columns: 1fr; }
+    .qa dt { padding-top: 8px; }
+    .bar-row { grid-template-columns: 112px 1fr 46px; font-size: 12px; }
+    .project { padding: 22px; }
+    .top nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://ejimenezperformance.github.io/">EMERSON <span>PERFORMANCE</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Player Development · Baseball Analytics</div>
+    <h1>Emerson Jimenez</h1>
+    <p class="lede">I turn Statcast and biomechanics data into player development decisions, and I show when the data says the weight room is not the answer.</p>
+    <p class="stack"><b>Python · SQL · R/Shiny · Statcast</b> &nbsp;·&nbsp; 15+ years in baseball Strength &amp; Conditioning</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#projects">See the projects</a>
+      <a class="btn btn-line" href="https://ep-player-development.streamlit.app" target="_blank" rel="noopener">Open the live app</a>
+      <a class="btn btn-line" href="https://github.com/ejimenezperformance" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about-grid">
+      <div>
+        <p class="serif">For more than 15 years I trained baseball players, from the Pittsburgh Pirates Dominican Academy to professional teams in Mexico (Acereros de Monclova, LMB) and Venezuela (Cardenales de Lara, LVBP).</p>
+        <p>Now I build the analysis that connects the field and the weight room: a finding in Statcast, the biomechanics behind it, a training plan and the metric that shows if the plan worked.</p>
+        <p>What I bring is an uncommon mix: I can read the data, and I know what a player actually does with it in the offseason.</p>
+        <p><b>Looking for:</b> Player Development, Baseball R&amp;D or Performance Science roles.</p>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>South Florida</dd>
+        <dt>Programs</dt><dd>2026 MLB Pipeline Player Development &amp; Analytics Cohort</dd>
+        <dt>Member</dt><dd>SABR</dd>
+        <dt>Certifications</dt><dd>IBM Python · Astronomer</dd>
+        <dt>Hands-on</dt><dd>Blast Motion · force plates</dd>
+        <dt>Languages</dt><dd>Native Spanish speaker; basic English (reading/writing)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Tools</h2>
+    <div class="tools">
+      <div class="tool"><b>Python</b><span>pandas · XGBoost · SciPy</span></div>
+      <div class="tool"><b>SQL</b><span>DuckDB · Bronze/Silver/Gold</span></div>
+      <div class="tool"><b>R / Shiny</b><span>interactive apps</span></div>
+      <div class="tool"><b>Streamlit</b><span>live player app</span></div>
+      <div class="tool"><b>Statcast</b><span>Baseball Savant, pitch-level</span></div>
+      <div class="tool"><b>Biomechanics</b><span>motion capture · force plates</span></div>
+      <div class="tool"><b>Statistics</b><span>bootstrap CIs · BH correction</span></div>
+      <div class="tool"><b>GitHub</b><span>reproducible repos, EN/ES</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="standard">
+      <div><b>Decision first</b>Every project starts with a question a club has to answer.</div>
+      <div><b>Rules set before</b>Pass/fail criteria are fixed before running the real data.</div>
+      <div><b>Honest labels</b>CONFIRMED, NOT CONFIRMED and INTERPRETATION, kept separate.</div>
+      <div><b>Public corrections</b>Each repo has a corrections log and a known-answer test.</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+
+    <!-- 1. Hub -->
+    <article class="project">
+      <div class="num">01 · LIVE APP</div>
+      <h3>EP Player Development Hub: what to expect from a starter's next start</h3>
+      <div class="tags"><span>Python</span><span>DuckDB</span><span>Streamlit</span><span>Statcast</span><span>Backtest</span></div>
+      <dl class="qa">
+        <dt>Question</dt><dd>Using only what is known before a start, what CSW% should a club expect next time out?</dd>
+        <dt>Result</dt><dd><strong>Reacting to a starter's last start gave 36% more error than the best simple rule</strong>, and more error than assuming he is league average. A 17-variable model did not beat the simple rule. <span class="label ok">CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>Don't change a starter's program after one start. Act on velocity drops and trends that persist. The app uses the simple rule, plus percentile profiles and a 12-week offseason plan for any MLB player.</dd>
+      </dl>
+      <div class="chart">
+        <h4>Average error projecting next-start CSW%</h4>
+        <div class="sub">2026 test: 3,680 starts, 237 starters · lower is better</div>
+        <div class="bar-row"><span>Last start only</span><div class="bar-track"><div class="bar" style="width:100%;background:#C9A19C"></div></div><span class="bar-val">5.36</span></div>
+        <div class="bar-row"><span>League average</span><div class="bar-track"><div class="bar" style="width:77.8%"></div></div><span class="bar-val">4.17</span></div>
+        <div class="bar-row"><span>Season to date</span><div class="bar-track"><div class="bar" style="width:75.7%"></div></div><span class="bar-val">4.06</span></div>
+        <div class="bar-row"><span>17-variable model</span><div class="bar-track"><div class="bar" style="width:73.7%"></div></div><span class="bar-val">3.95</span></div>
+        <div class="bar-row"><span><b>Shrunk season (app)</b></span><div class="bar-track"><div class="bar hi" style="width:73.7%"></div></div><span class="bar-val">3.95</span></div>
+        <p class="note">Error in percentage points of CSW. Trained on 2025, tested once on 2026.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://ep-player-development.streamlit.app" target="_blank" rel="noopener">Open the app</a>
+        <a href="https://github.com/ejimenezperformance/ep-player-development-hub" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- 2. Extension -->
+    <article class="project">
+      <div class="num">02 · BIOMECHANICS + ANALYTICS</div>
+      <h3>Pitcher extension: is it worth training in the offseason?</h3>
+      <div class="tags"><span>Python</span><span>Statcast 2021–2026</span><span>Within-pitcher regression</span><span>Cluster bootstrap</span></div>
+      <dl class="qa">
+        <dt>Question</dt><dd>If a pitcher gains fastball extension, what should a club expect?</dd>
+        <dt>Result</dt><dd><strong>+0.3 ft of extension came with +0.79 points of CSW%</strong> (95% CI +0.28 to +1.31), with velocity held constant. That is about the same strike gain as <strong>+1.4 mph</strong>. It did not come with less damage (xwOBA, run value). <span class="label ok">CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>Train extension as a strike-throwing tool (hip mobility, lead-leg block, groin capacity), not as a run-prevention fix. In season, a 5-outing drop of 0.13 ft = watch; 0.20 ft = health check before any mechanical fix.</dd>
+      </dl>
+      <div class="chart">
+        <h4>CSW% gain per +0.3 ft, across robustness checks</h4>
+        <div class="sub">618 year-over-year pairs, 343 pitchers · the direction held in every check</div>
+        <div class="bar-row"><span><b>Primary model</b></span><div class="bar-track"><div class="bar hi" style="width:83.2%"></div></div><span class="bar-val">+0.79</span></div>
+        <div class="bar-row"><span>No arm-angle changes</span><div class="bar-track"><div class="bar navy" style="width:100%"></div></div><span class="bar-val">+0.95</span></div>
+        <div class="bar-row"><span>Relievers only</span><div class="bar-track"><div class="bar navy" style="width:98.9%"></div></div><span class="bar-val">+0.94</span></div>
+        <div class="bar-row"><span>No team changes</span><div class="bar-track"><div class="bar navy" style="width:86.3%"></div></div><span class="bar-val">+0.82</span></div>
+        <div class="bar-row"><span>No role changes</span><div class="bar-track"><div class="bar navy" style="width:75.8%"></div></div><span class="bar-val">+0.72</span></div>
+        <div class="bar-row"><span>All pairs, no filter</span><div class="bar-track"><div class="bar navy" style="width:52.6%"></div></div><span class="bar-val">+0.50</span></div>
+        <div class="bar-row"><span>Starters only</span><div class="bar-track"><div class="bar" style="width:44.2%"></div></div><span class="bar-val">+0.42</span></div>
+        <p class="note">Starters alone did not reach significance (gray). Observational: "came with", not "caused".</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://github.com/ejimenezperformance/ep-pitcher-extension" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- 3. Stuff+ -->
+    <article class="project">
+      <div class="num">03 · MACHINE LEARNING</div>
+      <h3>EP Stuff+: how much can a club learn from pitch physics alone?</h3>
+      <div class="tags"><span>Python</span><span>XGBoost</span><span>2.14M pitches</span><span>Seam-shifted wake</span></div>
+      <dl class="qa">
+        <dt>Question</dt><dd>When a club has little performance data on a pitcher, can the physics of his pitches tell it more than his results?</dd>
+        <dt>Result</dt><dd>A Stuff+ model with <strong>no location and no outcomes tracked 2026 run value better than 2025 results did (0.31 vs 0.19)</strong>, and was close to FanGraphs Stuff+ (0.35). The edge fell just short of my pre-set rule. <span class="label no">NOT CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>For young pitchers with small samples, pitch quality is one of the few things a club can measure early. Use Stuff+ as one input, and K-BB% for command, which Stuff+ ignores by design.</dd>
+      </dl>
+      <div class="chart">
+        <h4>2025 predictor vs. 2026 run value (correlation)</h4>
+        <div class="sub">324 pitchers with 500+ pitches in both seasons · higher is better</div>
+        <div class="bar-row"><span>FanGraphs Stuff+</span><div class="bar-track"><div class="bar navy" style="width:100%"></div></div><span class="bar-val">0.35</span></div>
+        <div class="bar-row"><span><b>EP Stuff+ with SSW</b></span><div class="bar-track"><div class="bar hi" style="width:97.1%"></div></div><span class="bar-val">0.34</span></div>
+        <div class="bar-row"><span><b>EP Stuff+</b></span><div class="bar-track"><div class="bar hi" style="width:88.6%"></div></div><span class="bar-val">0.31</span></div>
+        <div class="bar-row"><span>K-BB%</span><div class="bar-track"><div class="bar" style="width:82.9%"></div></div><span class="bar-val">0.29</span></div>
+        <div class="bar-row"><span>2025 run value</span><div class="bar-track"><div class="bar" style="width:54.3%"></div></div><span class="bar-val">0.19</span></div>
+        <p class="note">Trained on 2024 only; tested out of time (2025 → 2026) with paired bootstrap 95% CIs.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://github.com/ejimenezperformance/ep-stuff-plus" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- 4. Offseason plan -->
+    <article class="project">
+      <div class="num">04 · FROM DATA TO THE WEIGHT ROOM</div>
+      <h3>Bat speed declines: when strength is, and isn't, the answer</h3>
+      <div class="tags"><span>Python</span><span>Mann-Whitney + BH</span><span>Bat tracking</span><span>12-week plan</span></div>
+      <dl class="qa">
+        <dt>Question</dt><dd>A hitter lost bat speed during the season. What should the staff do this offseason, and how will it know the plan worked?</dd>
+        <dt>Result</dt><dd><strong>21 MLB hitters had a confirmed bat speed drop in 2026. In 11 of them (52%) the likely cause was not strength loss:</strong> a shorter swing, an injury or an IL-length absence. <span class="label ok">CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>Rule out swing changes and injuries before prescribing a strength plan. Decliners recovered only +0.1 mph on their own, so that is the bar a plan must beat. Case study: Vaughn Grissom, −2.2 mph, with a 12-week plan and a +0.6 mph success threshold.</dd>
+      </dl>
+      <div class="chart">
+        <h4>21 confirmed bat speed declines, by likely cause</h4>
+        <div class="sub">First 6 vs. last 6 weeks of 2026, corrected for testing the whole league</div>
+        <div class="bar-row"><span>Possible strength loss</span><div class="bar-track"><div class="bar navy" style="width:100%"></div></div><span class="bar-val">10</span></div>
+        <div class="bar-row"><span>Shorter swing</span><div class="bar-track"><div class="bar hi" style="width:70%"></div></div><span class="bar-val">7</span></div>
+        <div class="bar-row"><span>14+ day absence</span><div class="bar-track"><div class="bar hi" style="width:30%"></div></div><span class="bar-val">3</span></div>
+        <div class="bar-row"><span>Known injury</span><div class="bar-track"><div class="bar hi" style="width:10%"></div></div><span class="bar-val">1</span></div>
+        <p class="note">Gold = causes other than strength (11 of 21). "Possible strength loss" includes 1 hitter with an earlier injury; it is an upper bound.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://github.com/ejimenezperformance/ep-offseason-dev-plan" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <p style="font-size:14px;color:var(--slate)">More work: <a href="https://github.com/ejimenezperformance" target="_blank" rel="noopener">30+ repositories on GitHub</a> · <a href="https://ejimenezperformance.github.io/">team diagnosis dashboards</a></p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Open to Player Development, Baseball R&amp;D and Performance Science roles.</p>
+    <div class="row">
+      <a href="https://linkedin.com/in/emerson-jiménez-94637392" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ejimenezperformance" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@emersonperformance.com">hello@emersonperformance.com</a>
+      <a href="https://instagram.com/emersonperformance" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="fine">Emerson Jimenez · Emerson Performance · Data: Baseball Savant (MLB Advanced Media). Not affiliated with MLB or any club.</p>
+  </div>
+</footer>
+
+</body>
+</html>
