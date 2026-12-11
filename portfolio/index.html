@@ -159,7 +159,7 @@
   <div>
     <div class="eyebrow">Player Development · Baseball Analytics</div>
     <h1>Emerson Jimenez</h1>
-    <p class="lede">I turn Statcast and biomechanics data into player development decisions, and I show when the data says the weight room is not the answer.</p>
+    <p class="lede">I turn Statcast, biomechanics and force-plate data into player development decisions, from the weight room to the front office.</p>
     <p class="stack"><b>Python · SQL · R/Shiny · Statcast</b> &nbsp;·&nbsp; 15+ years in baseball Strength &amp; Conditioning</p>
     <div class="cta">
       <a class="btn btn-gold" href="#projects">See the projects</a>
@@ -252,9 +252,34 @@
       </div>
     </article>
 
-    <!-- 2. Extension -->
+    <!-- 2. Starter hook timing -->
     <article class="project">
-      <div class="num">02 · BIOMECHANICS + ANALYTICS</div>
+      <div class="num">02 · FRONT OFFICE DECISION</div>
+      <h3>Starter fatigue: what should drive the hook decision?</h3>
+      <div class="tags"><span>Python</span><span>Statcast 2023–2026</span><span>Leave-one-pitcher-out CV</span><span>BH correction</span></div>
+      <dl class="qa">
+        <dt>Question</dt><dd>Should a club plan and pull starters using each pitcher's own fatigue profile, or the league-average rule?</dd>
+        <dt>Result</dt><dd><strong>A starter's in-game velocity fade is a stable personal trait (r = 0.79 year to year); using his own profile cut next-season prediction error by 39%.</strong> His third-time-through split is not a trait (r = 0.07) and made predictions 32% worse. <span class="label ok">CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>Stop using pitcher-specific third-time-through splits for hook decisions. Use each starter's fade profile to plan how deep he goes, bullpen coverage and offseason work; treat live velo loss as a warning signal, not a trigger.</dd>
+      </dl>
+      <div class="chart">
+        <h4>Does it repeat from one season to the next?</h4>
+        <div class="sub">Year-to-year correlation · 99–162 MLB starters · higher = a real personal trait</div>
+        <div class="bar-row"><span><b>In-game velo fade</b></span><div class="bar-track"><div class="bar hi" style="width:79%"></div></div><span class="bar-val">0.79</span></div>
+        <div class="bar-row"><span>3rd-time-through penalty</span><div class="bar-track"><div class="bar" style="width:7%"></div></div><span class="bar-val">0.07</span></div>
+        <div class="sub" style="margin-top:16px">Next-season velo fade, average error (mph) · lower is better</div>
+        <div class="bar-row"><span>League-average rule</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span class="bar-val">0.50</span></div>
+        <div class="bar-row"><span><b>Starter's own profile</b></span><div class="bar-track"><div class="bar hi" style="width:60%"></div></div><span class="bar-val">0.30</span></div>
+        <p class="note">Fade = fastball velo from pitches 1–25 to 76–100. 95% CI for the error cut: −28% to −48%.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://github.com/ejimenezperformance/ep-starter-hook-timing" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- 3. Extension -->
+    <article class="project">
+      <div class="num">03 · BIOMECHANICS + ANALYTICS</div>
       <h3>Pitcher extension: is it worth training in the offseason?</h3>
       <div class="tags"><span>Python</span><span>Statcast 2021–2026</span><span>Within-pitcher regression</span><span>Cluster bootstrap</span></div>
       <dl class="qa">
@@ -279,52 +304,30 @@
       </div>
     </article>
 
-    <!-- 3. Stuff+ -->
+    <!-- 4. Force plate reliability -->
     <article class="project">
-      <div class="num">03 · MACHINE LEARNING</div>
-      <h3>EP Stuff+: how much can a club learn from pitch physics alone?</h3>
-      <div class="tags"><span>Python</span><span>XGBoost</span><span>2.14M pitches</span><span>Seam-shifted wake</span></div>
+      <div class="num">04 · PERFORMANCE SCIENCE</div>
+      <h3>Force plates: which jump metrics can a staff trust for one athlete?</h3>
+      <div class="tags"><span>Python</span><span>Raw force-time data</span><span>ICC · MDC95</span><span>Open dataset (CC BY)</span></div>
       <dl class="qa">
-        <dt>Question</dt><dd>When a club has little performance data on a pitcher, can the physics of his pitches tell it more than his results?</dd>
-        <dt>Result</dt><dd>A Stuff+ model with <strong>no location and no outcomes tracked 2026 run value better than 2025 results did (0.31 vs 0.19)</strong>, and was close to FanGraphs Stuff+ (0.35). The edge fell just short of my pre-set rule. <span class="label no">NOT CONFIRMED</span></dd>
-        <dt>Recommendation</dt><dd>For young pitchers with small samples, pitch quality is one of the few things a club can measure early. Use Stuff+ as one input, and K-BB% for command, which Stuff+ ignores by design.</dd>
+        <dt>Question</dt><dd>Which countermovement-jump metrics detect a real change in one athlete, and how many jumps does a test need?</dd>
+        <dt>Result</dt><dd><strong>Jump output (velocity, force, power) is reliable from 3 jumps. How the athlete jumps (braking RFD, phase timing, depth) is not, even with 20.</strong> With one jump, braking RFD would have to change 59% before the change is real. <span class="label ok">CONFIRMED</span></dd>
+        <dt>Recommendation</dt><dd>Alert on output metrics for individual decisions; use strategy metrics only for group trends. Test with the first 3 jumps: in a 20-jump set, jump height falls 25% from fatigue. My pipeline also reproduced the original study's reliability (ICC 0.96).</dd>
       </dl>
       <div class="chart">
-        <h4>2025 predictor vs. 2026 run value (correlation)</h4>
-        <div class="sub">324 pitchers with 500+ pitches in both seasons · higher is better</div>
-        <div class="bar-row"><span>FanGraphs Stuff+</span><div class="bar-track"><div class="bar navy" style="width:100%"></div></div><span class="bar-val">0.35</span></div>
-        <div class="bar-row"><span><b>EP Stuff+ with SSW</b></span><div class="bar-track"><div class="bar hi" style="width:97.1%"></div></div><span class="bar-val">0.34</span></div>
-        <div class="bar-row"><span><b>EP Stuff+</b></span><div class="bar-track"><div class="bar hi" style="width:88.6%"></div></div><span class="bar-val">0.31</span></div>
-        <div class="bar-row"><span>K-BB%</span><div class="bar-track"><div class="bar" style="width:82.9%"></div></div><span class="bar-val">0.29</span></div>
-        <div class="bar-row"><span>2025 run value</span><div class="bar-track"><div class="bar" style="width:54.3%"></div></div><span class="bar-val">0.19</span></div>
-        <p class="note">Trained on 2024 only; tested out of time (2025 → 2026) with paired bootstrap 95% CIs.</p>
+        <h4>Smallest real change for one athlete (MDC95, % of mean)</h4>
+        <div class="sub">Test–retest one week apart, mean of first 3 jumps · lower is better</div>
+        <div class="bar-row"><span><b>Takeoff velocity</b></span><div class="bar-track"><div class="bar hi" style="width:13.2%"></div></div><span class="bar-val">4.9%</span></div>
+        <div class="bar-row"><span><b>Peak propulsive force</b></span><div class="bar-track"><div class="bar hi" style="width:13.7%"></div></div><span class="bar-val">5.1%</span></div>
+        <div class="bar-row"><span><b>Peak propulsive power</b></span><div class="bar-track"><div class="bar hi" style="width:16.9%"></div></div><span class="bar-val">6.3%</span></div>
+        <div class="bar-row"><span><b>Jump height</b></span><div class="bar-track"><div class="bar hi" style="width:26.3%"></div></div><span class="bar-val">9.8%</span></div>
+        <div class="bar-row"><span>RSI-modified</span><div class="bar-track"><div class="bar" style="width:59.4%"></div></div><span class="bar-val">22.1%</span></div>
+        <div class="bar-row"><span>Braking phase duration</span><div class="bar-track"><div class="bar" style="width:62.1%"></div></div><span class="bar-val">23.1%</span></div>
+        <div class="bar-row"><span>Braking RFD</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span class="bar-val">37.2%</span></div>
+        <p class="note">Gold = reliable for individual decisions. Data: Natera et al. 2023 (PeerJ), loaded CMJs, 11 trained athletes.</p>
       </div>
       <div class="links">
-        <a class="primary" href="https://github.com/ejimenezperformance/ep-stuff-plus" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-    </article>
-
-    <!-- 4. Offseason plan -->
-    <article class="project">
-      <div class="num">04 · FROM DATA TO THE WEIGHT ROOM</div>
-      <h3>Bat speed declines: when strength is, and isn't, the answer</h3>
-      <div class="tags"><span>Python</span><span>Mann-Whitney + BH</span><span>Bat tracking</span><span>12-week plan</span></div>
-      <dl class="qa">
-        <dt>Question</dt><dd>A hitter lost bat speed during the season. What should the staff do this offseason, and how will it know the plan worked?</dd>
-        <dt>Result</dt><dd><strong>21 MLB hitters had a confirmed bat speed drop in 2026. In 11 of them (52%) the likely cause was not strength loss:</strong> a shorter swing, an injury or an IL-length absence. <span class="label ok">CONFIRMED</span></dd>
-        <dt>Recommendation</dt><dd>Rule out swing changes and injuries before prescribing a strength plan. Decliners recovered only +0.1 mph on their own, so that is the bar a plan must beat. Case study: Vaughn Grissom, −2.2 mph, with a 12-week plan and a +0.6 mph success threshold.</dd>
-      </dl>
-      <div class="chart">
-        <h4>21 confirmed bat speed declines, by likely cause</h4>
-        <div class="sub">First 6 vs. last 6 weeks of 2026, corrected for testing the whole league</div>
-        <div class="bar-row"><span>Possible strength loss</span><div class="bar-track"><div class="bar navy" style="width:100%"></div></div><span class="bar-val">10</span></div>
-        <div class="bar-row"><span>Shorter swing</span><div class="bar-track"><div class="bar hi" style="width:70%"></div></div><span class="bar-val">7</span></div>
-        <div class="bar-row"><span>14+ day absence</span><div class="bar-track"><div class="bar hi" style="width:30%"></div></div><span class="bar-val">3</span></div>
-        <div class="bar-row"><span>Known injury</span><div class="bar-track"><div class="bar hi" style="width:10%"></div></div><span class="bar-val">1</span></div>
-        <p class="note">Gold = causes other than strength (11 of 21). "Possible strength loss" includes 1 hitter with an earlier injury; it is an upper bound.</p>
-      </div>
-      <div class="links">
-        <a class="primary" href="https://github.com/ejimenezperformance/ep-offseason-dev-plan" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="primary" href="https://github.com/ejimenezperformance/ep-force-plate-reliability" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </article>
 
